@@ -1,40 +1,116 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/pages/api-reference/create-next-app).
+# craftedby.ai
+
+A modern AI-powered web platform for creating, customizing, and managing templates — built with a full-stack architecture using Next.js and Node.js.
+
+---
+
+## Tech Stack
+
+| Layer     | Technology                        |
+|-----------|-----------------------------------|
+| Frontend  | Next.js, Tailwind CSS, Framer Motion |
+| Backend   | Node.js, Express.js               |
+| Database  | MongoDB (Atlas)                   |
+| Auth      | JWT (JSON Web Tokens), bcryptjs   |
+
+---
+
+## Features
+
+- **Authentication** — Secure register and login with hashed passwords and JWT tokens
+- **Protected Routes** — All pages are locked behind authentication; unauthenticated users are redirected to login
+- **Template Gallery** — Browse and explore a curated collection of customizable templates
+- **Features Showcase** — Animated feature sections highlighting platform capabilities
+- **Multi-language Support** — Language switcher (EN / HI) in the navbar
+- **Responsive Design** — Fully responsive across mobile, tablet, and desktop
+- **Persistent Sessions** — JWT stored in localStorage keeps users logged in across sessions
+
+---
 
 ## Getting Started
 
-First, run the development server:
+### Prerequisites
+- Node.js v18+
+- MongoDB (local or Atlas)
 
+### Backend
 ```bash
+cd back
+npm install
+# Edit .env with your MONGO_URI and JWT_SECRET
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### Frontend
+```bash
+cd front/d
+npm install
+# Edit .env.local with your NEXT_PUBLIC_API_URL
+npm run dev
+```
 
-You can start editing the page by modifying `pages/index.js`. The page auto-updates as you edit the file.
+Frontend runs on `http://localhost:3000`
+Backend runs on `http://localhost:5000`
 
-[API routes](https://nextjs.org/docs/pages/building-your-application/routing/api-routes) can be accessed on [http://localhost:3000/api/hello](http://localhost:3000/api/hello). This endpoint can be edited in `pages/api/hello.js`.
+---
 
-The `pages/api` directory is mapped to `/api/*`. Files in this directory are treated as [API routes](https://nextjs.org/docs/pages/building-your-application/routing/api-routes) instead of React pages.
+## Environment Variables
 
-This project uses [`next/font`](https://nextjs.org/docs/pages/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+**Backend** (`back/.env`):
+```
+PORT=5000
+MONGO_URI=your_mongodb_connection_string
+JWT_SECRET=your_secret_key
+```
 
-## Learn More
+**Frontend** (`front/d/.env.local`):
+```
+NEXT_PUBLIC_API_URL=http://localhost:5000
+```
 
-To learn more about Next.js, take a look at the following resources:
+---
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn-pages-router) - an interactive Next.js tutorial.
+## Future Implementations
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- [ ] **Google OAuth** — One-click sign-in with Google
+- [ ] **Forgot Password** — Email-based password reset flow
+- [ ] **User Dashboard** — Personal workspace to manage saved templates
+- [ ] **Template Editor** — In-browser drag-and-drop template customization
+- [ ] **AI Generation** — Prompt-to-template generation using AI models
+- [ ] **Subscription & Billing** — Pricing tiers with Stripe integration
+- [ ] **Blog System** — Dynamic blog with CMS integration
+- [ ] **Admin Panel** — User management and content moderation
+- [ ] **Dark / Light Mode** — Theme toggle preference saved per user
+- [ ] **Notifications** — In-app alerts for account and activity updates
 
-## Deploy on Vercel
+---
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Project Structure
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/pages/building-your-application/deploying) for more details.
+```
+web/
+├── back/                  # Node.js + Express backend
+│   ├── models/
+│   │   └── User.js        # MongoDB user schema
+│   ├── routes/
+│   │   └── auth.js        # Register & login endpoints
+│   ├── server.js          # Entry point
+│   └── .env               # Environment variables
+│
+└── front/d/               # Next.js frontend
+    ├── components/
+    │   ├── LoginCard.js
+    │   ├── RegisterCard.js
+    │   └── SiteNavbar.js
+    ├── pages/
+    │   ├── index.js        # Login page
+    │   ├── register.js
+    │   ├── home.js
+    │   ├── features.js
+    │   └── templates.js
+    └── .env.local          # Frontend environment variables
+```
+
+---
+
+> Built with focus on clean architecture, scalable design, and a seamless user experience.
